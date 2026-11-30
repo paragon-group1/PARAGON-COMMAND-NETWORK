@@ -6,32 +6,53 @@
 <title>Tactical Gear &amp; Duty Equipment | PARAGON STRIKE DIVISION</title>
 <meta name="description" content="Shop tactical gear and duty equipment. Holsters, body armor, flashlights, and eyewear for law enforcement, military, and first responders.">
 <meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://paragon-group1.github.io/PARAGON-COMMAND-NETWORK/">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/paragon-emblem-2026.png">
-<link rel="preload" as="video" href="assets/hero-1.mp4" type="video/mp4">
+<link rel="preload" as="image" href="assets/hero-1.jpg">
 
-<link rel="icon" href="assets/paragon-emblem-2026.png">
-<link rel="apple-touch-icon" href="assets/paragon-emblem-2026.png">
+<link rel="icon" href="assets/paragon-emblem-2026.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/paragon-emblem-2026.png" sizes="180x180">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PARAGON STRIKE DIVISION">
 <meta property="og:title" content="Tactical Gear &amp; Duty Equipment | PARAGON STRIKE DIVISION">
 <meta property="og:description" content="Holsters, body armor, flashlights and eyewear for law enforcement, military and first responders.">
 <meta property="og:url" content="https://paragon-group1.github.io/PARAGON-COMMAND-NETWORK/">
-<meta property="og:image" content="https://paragon-group1.github.io/PARAGON-COMMAND-NETWORK/assets/paragon-emblem-2026.png">
+<meta property="og:image" content="https://paragon-group1.github.io/PARAGON-COMMAND-NETWORK/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PARAGON STRIKE DIVISION">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://paragon-group1.github.io/PARAGON-COMMAND-NETWORK/assets/og-image.jpg">
+
+<style>
+.skip-link{position:fixed;top:0;left:0;z-index:300;padding:11px 16px;background:#fff;color:#000;
+ font:700 11px/1 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;
+ transform:translateY(-130%);transition:transform .18s}
+.skip-link:focus{transform:translateY(0)}
+</style>
 
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
+<a class="skip-link" href="#site">Saltar al contenido</a>
+
+<noscript>
+  <div style="position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#000;color:#fff;
+       font-family:ui-monospace,monospace;font-size:12px;letter-spacing:2px;text-align:center;padding:24px">
+    <p>Este sitio necesita JavaScript activado.</p>
+  </div>
+</noscript>
+
 <div id="emblem" aria-hidden="true"></div>
 <div id="fx"></div>
 <div id="vig"></div>
 
-<div id="landing">
+<div id="landing" lang="es">
   <header class="hud" data-in style="--d:.15s">
     <div class="hud-left">
       <span class="led"></span>
@@ -78,7 +99,7 @@
   </footer>
 </div>
 
-<div id="login" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+<div id="login" lang="es" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
   <div id="loginBox">
     <div class="lg-hud">
       <span class="led"></span>
@@ -89,15 +110,16 @@
     <h2 id="loginTitle">IDENTIFICACIÓN REQUERIDA</h2>
     <p class="lg-sub">Introduce tus credenciales para abrir el canal cifrado.</p>
 
-    <form id="loginForm" autocomplete="off" novalidate>
+    <form id="loginForm" autocomplete="on" novalidate>
       <label class="lg-field">
         <span>OPERADOR</span>
-        <input id="lgUser" name="user" type="text" spellcheck="false"
-               autocapitalize="none" placeholder="strike" required>
+        <input id="lgUser" name="username" type="text" spellcheck="false"
+               autocapitalize="none" autocomplete="username" placeholder="strike" required>
       </label>
       <label class="lg-field">
         <span>CLAVE</span>
-        <input id="lgPass" name="pass" type="password" placeholder="••••••••" required>
+        <input id="lgPass" name="password" type="password"
+               autocomplete="current-password" placeholder="••••••••" required>
       </label>
 
       <div class="lg-actions">
@@ -117,7 +139,7 @@
 </div>
 
 <!-- ===================== ARRANQUE ===================== -->
-<div id="boot" aria-hidden="true">
+<div id="boot" lang="es" aria-hidden="true">
 
   <div id="bootHud" aria-hidden="true">
     <div id="bootHudTop">
@@ -141,7 +163,7 @@
   <div id="scanlines"></div>
 </div>
 <!-- ===================== SITIO ===================== -->
-<div id="site" aria-hidden="true">
+<div id="site" tabindex="-1" aria-hidden="true">
   <div class="site-wm" aria-hidden="true"></div>
 
   <div class="site-inner">
@@ -149,7 +171,7 @@
     <div class="site-header-top">
       <div class="container">
         <ul class="site-header-top__utilities">
-          <li><a class="site-header-top__link" href="#">call (949) 510-6879</a></li>
+          <li><a class="site-header-top__link" href="tel:+19495106879">call (949) 510-6879</a></li>
           <li><a class="site-header-top__link" href="#">Order Status</a></li>
           <li><a class="site-header-top__link" href="#">Request A Quote</a></li>
           <li>
@@ -171,7 +193,7 @@
           <a href="#" class="header-logo" aria-label="PARAGON STRIKE DIVISION - Uncommon gear for uncommon individuals">
             <img class="header-logo__image" src="assets/paragon-emblem-2026.png"
                  data-fb="https://raw.githubusercontent.com/paragon-group1/PARAGON-COMMAND-NETWORK/main/assets/paragon-emblem-2026.png"
-                 alt="PARAGON STRIKE DIVISION">
+                 alt="PARAGON STRIKE DIVISION" width="46" height="46">
             <span class="header-logo__text">PARAGON<small>STRIKE DIVISION</small></span>
           </a>
         </div>
@@ -179,7 +201,7 @@
         <div class="site-header-main__col site-header-main__col--right">
           <ul class="mobile-utility">
             <li class="mobile-utility__item">
-              <a class="mobile-utility__link" href="#" aria-label="Call us">
+              <a class="mobile-utility__link" href="tel:+19495106879" aria-label="Call us">
                 <svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg>
               </a>
             </li>
@@ -212,7 +234,7 @@
       <div class="site-search-desktop" id="searchBox">
         <div class="container">
           <form class="quick-search-box" onsubmit="return false">
-            <input type="search" placeholder="Search the store" aria-label="Search the store">
+            <input type="search" name="q" placeholder="Search the store" aria-label="Search the store">
             <button type="submit" aria-label="search">
               <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
             </button>
@@ -391,11 +413,10 @@
               <div class="hero-listing__media-box media-slot" data-slot="hero-1">
                 <video class="hero-listing__media-video"
                        autoplay loop muted playsinline
-                       preload="auto"
+                       preload="metadata"
                        poster="assets/hero-1.jpg"
                        aria-hidden="true" tabindex="-1">
                   <source src="assets/hero-1.mp4" type="video/mp4">
-                  <img class="hero-listing__media-image" src="assets/hero-1.jpg" alt="">
                 </video>
                 <button class="slot-add" type="button">REPLACE</button>
               </div>
@@ -419,12 +440,15 @@
               <div class="hero-listing__overlay hero-listing__overlay--two"></div>
               <div class="hero-listing__overlay hero-listing__overlay--three"></div>
               <div class="hero-listing__media-box media-slot" data-slot="hero-2">
-                <img class="hero-listing__media-image" src="assets/hero-2.jpg" alt="">
+                <img class="hero-listing__media-image"
+                     src="assets/hero-2.jpg"
+                     alt="Especialista en equipo táctico revisando un chaleco en un hangar"
+                     width="2400" height="1350"
+                     loading="eager" decoding="async">
                 <!-- Para pasar esta diapositiva a video, borra la línea de arriba
                      y descomenta este bloque. Cambia data-media-type a "video".
-                <video class="hero-listing__media-video" autoplay loop muted playsinline preload="auto" poster="assets/hero-2.jpg" aria-hidden="true" tabindex="-1">
+                <video class="hero-listing__media-video" autoplay loop muted playsinline preload="metadata" poster="assets/hero-2.jpg" aria-hidden="true" tabindex="-1">
                   <source src="assets/hero-2.mp4" type="video/mp4">
-                  <img class="hero-listing__media-image" src="assets/hero-2.jpg" alt="">
                 </video>
                 -->
                 <button class="slot-add" type="button">REPLACE</button>
@@ -446,12 +470,15 @@
               <div class="hero-listing__overlay hero-listing__overlay--two"></div>
               <div class="hero-listing__overlay hero-listing__overlay--three"></div>
               <div class="hero-listing__media-box media-slot" data-slot="hero-3">
-                <img class="hero-listing__media-image" src="assets/hero-3.jpg" alt="">
+                <img class="hero-listing__media-image"
+                     src="assets/hero-3.jpg"
+                     alt="Equipo táctico especializado: chaleco, casco de comunicaciones y linterna"
+                     width="2400" height="1350"
+                     loading="eager" decoding="async">
                 <!-- Para pasar esta diapositiva a video, borra la línea de arriba
                      y descomenta este bloque. Cambia data-media-type a "video".
-                <video class="hero-listing__media-video" autoplay loop muted playsinline preload="auto" poster="assets/hero-3.jpg" aria-hidden="true" tabindex="-1">
+                <video class="hero-listing__media-video" autoplay loop muted playsinline preload="metadata" poster="assets/hero-3.jpg" aria-hidden="true" tabindex="-1">
                   <source src="assets/hero-3.mp4" type="video/mp4">
-                  <img class="hero-listing__media-image" src="assets/hero-3.jpg" alt="">
                 </video>
                 -->
                 <button class="slot-add" type="button">REPLACE</button>
@@ -482,7 +509,7 @@
           <ul class="product-category-listing">
             <li class="product-category-listing__item">
               <div class="product-category-listing__container media-slot" data-slot="cat-1">
-                <img class="product-category-listing__image" src="assets/cat-1.jpg" alt="Tactical gear" loading="lazy" decoding="async">
+                <img class="product-category-listing__image" src="assets/cat-1.jpg" alt="Equipo táctico" width="1200" height="1400" loading="lazy" decoding="async">
                 <button class="slot-add" type="button">REPLACE</button>
                 <div class="product-category-listing__arrow-box">
                   <h2 class="product-category-listing__title"><a class="product-category-listing__link" href="#">Tactical Gear</a></h2>
@@ -494,7 +521,7 @@
             </li>
             <li class="product-category-listing__item">
               <div class="product-category-listing__container media-slot" data-slot="cat-2">
-                <img class="product-category-listing__image" src="assets/cat-2.jpg" alt="Holsters" loading="lazy" decoding="async">
+                <img class="product-category-listing__image" src="assets/cat-2.jpg" alt="Fundas" width="1200" height="1400" loading="lazy" decoding="async">
                 <button class="slot-add" type="button">REPLACE</button>
                 <div class="product-category-listing__arrow-box">
                   <h2 class="product-category-listing__title"><a class="product-category-listing__link" href="#">Holsters</a></h2>
@@ -506,7 +533,7 @@
             </li>
             <li class="product-category-listing__item">
               <div class="product-category-listing__container media-slot" data-slot="cat-3">
-                <img class="product-category-listing__image" src="assets/cat-3.jpg" alt="Body armor" loading="lazy" decoding="async">
+                <img class="product-category-listing__image" src="assets/cat-3.jpg" alt="Protección balística" width="1200" height="1400" loading="lazy" decoding="async">
                 <button class="slot-add" type="button">REPLACE</button>
                 <div class="product-category-listing__arrow-box">
                   <h2 class="product-category-listing__title"><a class="product-category-listing__link" href="#">Armor</a></h2>
@@ -518,7 +545,7 @@
             </li>
             <li class="product-category-listing__item">
               <div class="product-category-listing__container media-slot" data-slot="cat-4">
-                <img class="product-category-listing__image" src="assets/cat-4.jpg" alt="Ballistic eyewear" loading="lazy" decoding="async">
+                <img class="product-category-listing__image" src="assets/cat-4.jpg" alt="Gafas balísticas" width="1200" height="1400" loading="lazy" decoding="async">
                 <button class="slot-add" type="button">REPLACE</button>
                 <div class="product-category-listing__arrow-box">
                   <h2 class="product-category-listing__title"><a class="product-category-listing__link" href="#">Eyewear</a></h2>
@@ -547,7 +574,7 @@
                       <div class="product-card__media-controls">
                         <button type="button" class="button button--small product-card__media-controls-qv">Quick view</button>
                       </div>
-                      <img class="product-card__image" src="assets/prod-1.jpg" alt="MHH US Army Holster Kit" loading="lazy" decoding="async">
+                      <img class="product-card__image" src="assets/prod-1.jpg" alt="Kit de funda MHH del Ejército de EE. UU." width="1000" height="1120" loading="lazy" decoding="async">
                     </div>
                     <div class="product-card__textbox">
                       <p class="product-card__brand">Safariland</p>
@@ -567,7 +594,7 @@
                       <div class="product-card__media-controls">
                         <button type="button" class="button button--small product-card__media-controls-qv">Quick view</button>
                       </div>
-                      <img class="product-card__image" src="assets/prod-2.jpg" alt="WX JAKL" loading="lazy" decoding="async">
+                      <img class="product-card__image" src="assets/prod-2.jpg" alt="Gafas balísticas Wiley X JAKL" width="1000" height="1120" loading="lazy" decoding="async">
                     </div>
                     <div class="product-card__textbox">
                       <p class="product-card__brand">Wiley X</p>
@@ -587,7 +614,7 @@
                       <div class="product-card__media-controls">
                         <button type="button" class="button button--small product-card__media-controls-qv">Quick view</button>
                       </div>
-                      <img class="product-card__image" src="assets/prod-3.jpg" alt="SOLIS ALS Concealment OWB Holster" loading="lazy" decoding="async">
+                      <img class="product-card__image" src="assets/prod-3.jpg" alt="Funda OWB de ocultación Safariland SOLIS ALS" width="1000" height="1120" loading="lazy" decoding="async">
                     </div>
                     <div class="product-card__textbox">
                       <p class="product-card__brand">Safariland</p>
@@ -607,7 +634,7 @@
                       <div class="product-card__media-controls">
                         <button type="button" class="button button--small product-card__media-controls-qv">Quick view</button>
                       </div>
-                      <img class="product-card__image" src="assets/prod-4.jpg" alt="SI Ballistic M-Frame 3.0" loading="lazy" decoding="async">
+                      <img class="product-card__image" src="assets/prod-4.jpg" alt="Gafas balísticas Oakley SI M-Frame 3.0" width="1000" height="1120" loading="lazy" decoding="async">
                     </div>
                     <div class="product-card__textbox">
                       <p class="product-card__brand">Oakley</p>
@@ -627,7 +654,7 @@
                       <div class="product-card__media-controls">
                         <button type="button" class="button button--small product-card__media-controls-qv">Quick view</button>
                       </div>
-                      <img class="product-card__image" src="assets/prod-5.jpg" alt="G22X Combatlight" loading="lazy" decoding="async">
+                      <img class="product-card__image" src="assets/prod-5.jpg" alt="Linterna táctica Surefire G22X" width="1000" height="1120" loading="lazy" decoding="async">
                     </div>
                     <div class="product-card__textbox">
                       <p class="product-card__brand">Surefire</p>
@@ -656,7 +683,7 @@
       <div class="cta-callout-box">
         <ul class="cta-callout-listing">
           <li class="cta-callout-listing__item media-slot" data-slot="call-1">
-            <img class="cta-callout-listing__img" src="assets/call-1.jpg" alt="First responders" loading="lazy" decoding="async">
+            <img class="cta-callout-listing__img" src="assets/call-1.jpg" alt="Bombero y paramédico de servicio durante la noche" width="1600" height="900" loading="lazy" decoding="async">
             <button class="slot-add" type="button">REPLACE</button>
             <div class="cta-callout-listing__textbox">
               <h2 class="cta-callout-listing__title">First Responders</h2>
@@ -665,7 +692,7 @@
             </div>
           </li>
           <li class="cta-callout-listing__item media-slot" data-slot="call-2">
-            <img class="cta-callout-listing__img" src="assets/call-2.jpg" alt="Custom patches" loading="lazy" decoding="async">
+            <img class="cta-callout-listing__img" src="assets/call-2.jpg" alt="Manos cosiendo un parche de indicativo en un banco de trabajo" width="1600" height="900" loading="lazy" decoding="async">
             <button class="slot-add" type="button">REPLACE</button>
             <div class="cta-callout-listing__textbox">
               <h2 class="cta-callout-listing__title">Custom Patches</h2>
@@ -680,20 +707,20 @@
       <div class="logo-slider-box">
         <div class="logo-slider-box__container">
           <ul class="logo-listing">
-            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-01.png" alt="Streamlight" loading="lazy" decoding="async"></li>
-            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-02.png" alt="Safariland" loading="lazy" decoding="async"></li>
-            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-03.png" alt="Surefire" loading="lazy" decoding="async"></li>
-            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-04.png" alt="High Speed Gear" loading="lazy" decoding="async"></li>
-            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-05.png" alt="Hog Saddle" loading="lazy" decoding="async"></li>
-            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-06.png" alt="Ops-Core" loading="lazy" decoding="async"></li>
-            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-07.png" alt="Oakley" loading="lazy" decoding="async"></li>
-            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-08.png" alt="Propper" loading="lazy" decoding="async"></li>
-            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-09.png" alt="Holosun" loading="lazy" decoding="async"></li>
-            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-10.png" alt="Wilcox" loading="lazy" decoding="async"></li>
-            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-11.png" alt="First Spear" loading="lazy" decoding="async"></li>
-            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-12.png" alt="Eagle" loading="lazy" decoding="async"></li>
-            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-13.png" alt="Safe Life Defense" loading="lazy" decoding="async"></li>
-            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-14.png" alt="Thin Air Gear" loading="lazy" decoding="async"></li>
+            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-01.png" alt="Streamlight" height="240" loading="lazy" decoding="async"></li>
+            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-02.png" alt="Safariland" height="240" loading="lazy" decoding="async"></li>
+            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-03.png" alt="Surefire" height="240" loading="lazy" decoding="async"></li>
+            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-04.png" alt="High Speed Gear" height="240" loading="lazy" decoding="async"></li>
+            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-05.png" alt="Hog Saddle" height="240" loading="lazy" decoding="async"></li>
+            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-06.png" alt="Ops-Core" height="240" loading="lazy" decoding="async"></li>
+            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-07.png" alt="Oakley" height="240" loading="lazy" decoding="async"></li>
+            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-08.png" alt="Propper" height="240" loading="lazy" decoding="async"></li>
+            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-09.png" alt="Holosun" height="240" loading="lazy" decoding="async"></li>
+            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-10.png" alt="Wilcox" height="240" loading="lazy" decoding="async"></li>
+            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-11.png" alt="First Spear" height="240" loading="lazy" decoding="async"></li>
+            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-12.png" alt="Eagle" height="240" loading="lazy" decoding="async"></li>
+            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-13.png" alt="Safe Life Defense" height="240" loading="lazy" decoding="async"></li>
+            <li class="logo-listing__item"><img class="logo-listing__img" src="assets/brand-14.png" alt="Thin Air Gear" height="240" loading="lazy" decoding="async"></li>
           </ul>
         </div>
       </div>
@@ -703,7 +730,7 @@
         <li class="sbs-listing__item">
           <div class="sbs-listing__col sbs-listing__col--media">
             <div class="sbs-listing__media-box media-slot" data-slot="about-1">
-              <img class="sbs-listing__media-img" src="assets/about-1.jpg" alt="PARAGON STRIKE DIVISION team" loading="lazy" decoding="async">
+              <img class="sbs-listing__media-img" src="assets/about-1.jpg" alt="Equipo de PARAGON STRIKE DIVISION" width="1400" height="1750" loading="lazy" decoding="async">
               <button class="slot-add" type="button">REPLACE</button>
             </div>
           </div>
@@ -754,7 +781,8 @@
           <p class="footer-newsletter__info">Stay informed about our newest arrivals and exclusive upcoming sales!</p>
           <div class="footer-newsletter__input-wrapper">
             <label class="footer-newsletter__input-label" for="nl_email">Email Address</label>
-            <input class="footer-newsletter__input" id="nl_email" type="email" placeholder="Your email address">
+            <input class="footer-newsletter__input" id="nl_email" name="email" type="email"
+                   autocomplete="email" placeholder="Your email address" required>
             <button class="button ghost-white footer-newsletter__submit" type="submit">Subscribe</button>
           </div>
         </div>
@@ -766,12 +794,12 @@
             <a href="#" class="footer-main__logo">
               <img src="assets/paragon-emblem-2026.png"
                    data-fb="https://raw.githubusercontent.com/paragon-group1/PARAGON-COMMAND-NETWORK/main/assets/paragon-emblem-2026.png"
-                   alt="PARAGON" loading="lazy" decoding="async">
+                   alt="PARAGON" width="44" height="44" loading="lazy" decoding="async">
               <span>PARAGON<small>STRIKE DIVISION</small></span>
             </a>
             <div class="footer-main__info">
               <address class="footer-main__info-address">PARAGON STRIKE DIVISION LLC<br>4440 Tradition Trail #105<br>Plano, TX 75093</address>
-              <a class="footer-main__info-phone" href="#">(949) 510-6879</a>
+              <a class="footer-main__info-phone" href="tel:+19495106879">(949) 510-6879</a>
             </div>
             <ul class="footer-codes">
               <li><b>Cage Code:</b> 4ZJJ2</li>
@@ -800,7 +828,7 @@
       <div class="footer-bottom">
         <div class="container footer-bottom__container">
           <ul class="footer-bottom-links">
-            <li><a href="terminal.html">consola</a></li>
+            <li><a href="terminal.html" lang="es">consola</a></li>
             <li><a href="#">Accessibility</a></li>
             <li><a href="#">become a dealer</a></li>
             <li><a href="#">become a supplier</a></li>
