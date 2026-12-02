@@ -805,31 +805,3 @@ body.menu-open .mobile-utility__icon--close{display:block}
 /* --- modo edición desactivado --- */
 #editBtn{ display:none !important; }
 .slot-add{ display:none !important; }
-/* ===== Contención de medios en slots ===== */
-.media-slot{position:relative;overflow:hidden}
-.media-slot>img,.media-slot>video{max-width:100%;display:block}
-
-/* Hero 16:9 — recorte cover */
-.hero-listing__media-box{aspect-ratio:16/9}
-.hero-listing__media-image,
-.hero-listing__media-video{width:100%;height:100%;object-fit:cover;object-position:center}
-
-/* Categorías 6:7 — recorte cover */
-.product-category-listing__container{aspect-ratio:6/7}
-.product-category-listing__image{width:100%;height:100%;object-fit:cover;object-position:center}
-
-/* Productos 1000:1120 — contain, sin recortar el producto */
-.product-card__media-box{aspect-ratio:1000/1120;background:#f2f2f0;display:grid;place-items:center}
-.product-card__image{width:100%;height:100%;object-fit:contain;object-position:center;padding:8%}
-
-/* Callouts 16:9 */
-.cta-callout-listing__item{aspect-ratio:16/9;overflow:hidden}
-.cta-callout-listing__img{width:100%;height:100%;object-fit:cover;object-position:center}
-
-/* About 4:5 */
-.sbs-listing__media-box{aspect-ratio:4/5}
-.sbs-listing__media-img{width:100%;height:100%;object-fit:cover;object-position:center}
-
-/* Logos — contain sobre altura fija */
-.logo-listing__item{display:grid;place-items:center;height:120px}
-.logo-listing__img{width:auto;height:100%;max-height:120px;object-fit:contain}
