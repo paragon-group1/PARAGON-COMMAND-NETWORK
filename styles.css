@@ -1,3 +1,13 @@
+/* ============================================================
+   PARAGON · HOJA DE ESTILO
+   Correcciones aplicadas:
+   1. Halo del emblema: drop-shadow reducido y desacoplado del pulso.
+   2. .frame--bare ya no dibuja borde ni escuadras (era un marco vacío).
+   3. Fugas de fondo tras la media: fondo neutro + promoción a capa.
+   4. Costuras de composición: will-change limpio, translateZ en glitch.
+   5. Reset de borde en img/svg/video.
+   ============================================================ */
+
 @import url("https://fonts.googleapis.com/css2?family=Saira:wght@100..900&family=Barlow:wght@100..900&display=swap");
 
 :root{
@@ -59,12 +69,14 @@ body.locked #landing{visibility:hidden}
 .frame{position:relative;width:min(48vw,208px);aspect-ratio:1;display:grid;place-items:center;
   border:1px solid var(--grid);
   background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.10),transparent 68%);
+  /* FIX: pulso suave y contenido, sin sumarse al halo de la imagen */
   animation:breathe 4.5s ease-in-out infinite}
-@keyframes breathe{50%{box-shadow:inset 0 0 46px -8px rgba(255,255,255,.5)}}
+@keyframes breathe{50%{box-shadow:inset 0 0 30px -14px rgba(255,255,255,.34)}}
 .frame::before,.frame::after{content:'';position:absolute;width:14px;height:14px;border:2px solid var(--fg)}
 .frame::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
 .frame::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
-.frame img{width:66%;height:66%;object-fit:contain;filter:drop-shadow(0 0 14px rgba(255,255,255,.45))}
+/* FIX: halo del emblema reducido (drop-shadow sigue el alfa del PNG) */
+.frame img{width:66%;height:66%;object-fit:contain;filter:drop-shadow(0 0 8px rgba(255,255,255,.22))}
 
 .tagline{font-size:10px;letter-spacing:3px;color:var(--label);text-transform:uppercase}
 .enter{position:relative;overflow:hidden;font:inherit;font-size:13px;font-weight:700;
@@ -159,6 +171,7 @@ body.locked #login{visibility:hidden}
   pointer-events:none;
   opacity:.95;
   animation:markIn .7s ease-out both,breathe 4.5s ease-in-out infinite;
+  /* FIX: filter fuera de la transición para no repintar el layer entero */
   transition:opacity .5s linear;
 }
 @keyframes markIn{from{opacity:0}}
@@ -189,12 +202,13 @@ body.locked #login{visibility:hidden}
 #titlebox.visible #titletext{opacity:1}
 #titlebox.filled{background:var(--fg);color:#000;border-bottom-color:var(--fg)}
 #titlebox.bordered{border-color:var(--fg)}
-#gwrap{position:absolute;inset:0;display:none}
+/* FIX: capa propia para los canales de glitch, evita costuras del blend */
+#gwrap{position:absolute;inset:0;display:none;transform:translateZ(0)}
 #titlebox.glitch #gwrap{display:block}
 #titlebox.glitch #titletext{opacity:0}
 .gband,.gch{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   font-family:var(--mono);font-size:clamp(28px,5.2vw,86px);font-weight:700;line-height:1.06;
-  letter-spacing:.06em;color:var(--fg);white-space:nowrap;will-change:transform,clip-path}
+  letter-spacing:.06em;color:var(--fg);white-space:nowrap;will-change:transform;backface-visibility:hidden}
 .gch.w{color:#fff;mix-blend-mode:screen}
 .gch.k{color:#8c8c8c;mix-blend-mode:screen}
 .gnoise{position:absolute;left:0;right:0;height:2px;background:rgba(255,255,255,.45)}
@@ -230,12 +244,13 @@ body.locked #login{visibility:hidden}
 #boot.title-phase #bootMark{
   opacity:.95;
   transform:translate(-50%,-50%) scale(1.06);
-  filter:drop-shadow(0 0 46px rgba(255,255,255,.28));
-  transition:opacity .9s ease-out,transform 1.2s ease-out,filter .9s ease-out
+  /* FIX: halo y realce de borde atenuados */
+  filter:drop-shadow(0 0 30px rgba(255,255,255,.16));
+  transition:opacity .9s ease-out,transform 1.2s ease-out
 }
 #boot.title-phase #bootMarkLogo{
   opacity:.62;
-  filter:grayscale(1) contrast(1.25) brightness(1.15)
+  filter:grayscale(1) contrast(1.08) brightness(1.06)
 }
 #boot.title-phase #title{
   background:rgba(0,0,0,.38);
@@ -266,9 +281,10 @@ body.locked #login{visibility:hidden}
 
 h1,h2,h3,h4{font-family:var(--saira);font-weight:600;text-transform:uppercase;line-height:1.06;color:#000}
 a{color:#000;text-decoration:none}
-img{display:block;max-width:100%}
+/* FIX: reset de borde y línea base en media, sin tocar el resto */
+img{display:block;max-width:100%;border:0;vertical-align:middle}
 img.missing{opacity:0}
-svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;border:0;vertical-align:middle}
 
 .button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;
   font-family:var(--saira);font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;
@@ -345,7 +361,11 @@ body.menu-open .mobile-utility__icon--close{display:block}
 
 /* ---------- slots de media: SIEMPRE a cuadro completo ---------- */
 .media-slot{position:relative;overflow:hidden;background:#e9e9e9}
-.media-slot img,.media-slot video{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+/* FIX: promoción a capa propia, evita aristas remuestreadas y costuras */
+.media-slot img,.media-slot video{
+  width:100%;height:100%;object-fit:cover;object-position:center;display:block;
+  transform:translateZ(0);backface-visibility:hidden
+}
 .slot-add{position:absolute;top:10px;left:10px;z-index:6;display:none;
   font-family:var(--mono);font-size:9px;letter-spacing:.14em;padding:6px 9px;
   background:rgba(0,0,0,.82);color:#fff;border:1px solid rgba(255,255,255,.5);cursor:pointer}
@@ -386,11 +406,11 @@ body.menu-open .mobile-utility__icon--close{display:block}
 .product-listing-card-box .slider-button__nav{color:#000}
 .product-listing-card-box .slider-button__nav:hover{background:#000;color:#fff}
 
-.product-category-listing{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.product-category-listing{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:#fff}
 .product-category-listing__item{position:relative;min-height:335px;overflow:hidden;background:#222}
 .product-category-listing__container{position:absolute;inset:0}
-.product-category-listing__image{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s ease}
-.product-category-listing__item:hover .product-category-listing__image{transform:scale(1.06)}
+.product-category-listing__image{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s ease;transform:translateZ(0);backface-visibility:hidden}
+.product-category-listing__item:hover .product-category-listing__image{transform:scale(1.06) translateZ(0)}
 .product-category-listing__container::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(180deg,rgba(0,0,0,0) 44.63%,#000 96.99%)}
 .product-category-listing__arrow-box{position:absolute;left:0;right:0;bottom:0;z-index:2;
@@ -407,7 +427,8 @@ body.menu-open .mobile-utility__icon--close{display:block}
 .product-listing-card-box__slider-container{overflow:hidden}
 .product-card-listing{list-style:none;display:flex;gap:18px;transition:transform .5s cubic-bezier(.3,0,.2,1)}
 .product-card-listing__item{flex:0 0 calc((100% - 54px)/4);min-width:0}
-.product-card__media-box{position:relative;aspect-ratio:500/560;background:#111;overflow:hidden}
+/* FIX: fondo neutro en vez de #111, el negro se filtraba como contorno */
+.product-card__media-box{position:relative;aspect-ratio:500/560;background:#e9e9e9;overflow:hidden}
 .product-card__image{width:100%;height:100%;object-fit:cover;object-position:center;padding:0}
 .product-card__media-controls{position:absolute;left:50%;bottom:12px;transform:translateX(-50%) translateY(8px);
   opacity:0;transition:.2s;z-index:5}
@@ -423,10 +444,10 @@ body.menu-open .mobile-utility__icon--close{display:block}
 .product-card__cta{width:100%;min-height:44px;font-size:11px}
 .product-listing-card-box .slider-controls-container{padding:26px 20px 0;max-width:1240px}
 
-.cta-callout-listing{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.cta-callout-listing{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#fff}
 .cta-callout-listing__item{position:relative;min-height:430px;display:flex;align-items:flex-end;overflow:hidden;background:#111}
-.cta-callout-listing__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s}
-.cta-callout-listing__item:hover .cta-callout-listing__img{transform:scale(1.05)}
+.cta-callout-listing__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s;transform:translateZ(0);backface-visibility:hidden}
+.cta-callout-listing__item:hover .cta-callout-listing__img{transform:scale(1.05) translateZ(0)}
 .cta-callout-listing__item::after{content:'';position:absolute;inset:0;z-index:1;
   background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.82))}
 .cta-callout-listing__textbox{position:relative;z-index:2;padding:34px;color:#fff;max-width:560px}
@@ -566,8 +587,14 @@ body.menu-open .mobile-utility__icon--close{display:block}
   aspect-ratio:auto;
   padding:0;
   background:none;
+  /* FIX: era un marco vacío con borde y escuadras encendidas */
+  border:0;
+  animation:none;
+  box-shadow:none;
 }
 .frame--bare img{ display:none; }
+.frame--bare::before,
+.frame--bare::after{ display:none; }
 
 .core-side{
   position:absolute;
@@ -691,6 +718,8 @@ body.menu-open .mobile-utility__icon--close{display:block}
   color:#f2ece0;
   text-shadow:0 0 26px rgba(255,190,80,.16);
   clip-path:inset(0 100% 0 0);
+  /* FIX: will-change acotado al clip que sí se anima */
+  will-change:clip-path;
   animation:wipe .85s cubic-bezier(.2,.85,.2,1) forwards;
   animation-delay:var(--ld);
 }
@@ -759,12 +788,15 @@ body.menu-open .mobile-utility__icon--close{display:block}
 /* --- modo edición desactivado --- */
 #editBtn, #editBar{ display:none !important; }
 .slot-add{ display:none !important; }
+/* NOTA: esta línea anula el punteado rojo de arriba.
+   Bórrala si quieres recuperar el contorno de edición. */
 #site.edit .media-slot{ outline:0 !important; }
 
 /* ============================================================
    VARIANTE OPCIONAL · fondo desenfocado con foto entera
    Actívala descomentando y añadiendo en el HTML de cada producto:
    style="background-image:url('FOTO.jpg')" en el .media-slot
+   OJO: el ::before con inset:-12px es un halo literal de 12px.
    ============================================================
 .product-card__media-box{
   position:relative;
@@ -772,11 +804,11 @@ body.menu-open .mobile-utility__icon--close{display:block}
 }
 .product-card__media-box::before{
   content:"";
-  position:absolute; inset:-12px;
+  position:absolute; inset:-8px;
   background-image:inherit;
   background-size:cover;
   background-position:center;
-  filter:blur(18px) brightness(.92);
+  filter:blur(18px) brightness(.94);
 }
 .product-card__image{
   position:relative;
