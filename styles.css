@@ -1,7 +1,8 @@
 /* ============================================================
    PARAGON · HOJA DE ESTILO
    Correcciones aplicadas:
-   1. Halo del emblema: drop-shadow reducido y desacoplado del pulso.
+   1. Emblema: eliminado todo foco de borde (breathe inset, drop-shadow,
+      contrast, brightness y scale). El pulso pasa a un radial con opacidad.
    2. .frame--bare ya no dibuja borde ni escuadras (era un marco vacío).
    3. Fugas de fondo tras la media: fondo neutro + promoción a capa.
    4. Costuras de composición: will-change limpio, translateZ en glitch.
@@ -69,14 +70,14 @@ body.locked #landing{visibility:hidden}
 .frame{position:relative;width:min(48vw,208px);aspect-ratio:1;display:grid;place-items:center;
   border:1px solid var(--grid);
   background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.10),transparent 68%);
-  /* FIX: pulso suave y contenido, sin sumarse al halo de la imagen */
+  /* el marco sí tiene borde: aquí el inset lee como profundidad, no como halo */
   animation:breathe 4.5s ease-in-out infinite}
 @keyframes breathe{50%{box-shadow:inset 0 0 30px -14px rgba(255,255,255,.34)}}
 .frame::before,.frame::after{content:'';position:absolute;width:14px;height:14px;border:2px solid var(--fg)}
 .frame::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
 .frame::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
-/* FIX: halo del emblema reducido (drop-shadow sigue el alfa del PNG) */
-.frame img{width:66%;height:66%;object-fit:contain;filter:drop-shadow(0 0 8px rgba(255,255,255,.22))}
+/* halo corto y estático: el drop-shadow sigue el alfa del PNG */
+.frame img{width:66%;height:66%;object-fit:contain;filter:drop-shadow(0 0 6px rgba(255,255,255,.18))}
 
 .tagline{font-size:10px;letter-spacing:3px;color:var(--label);text-transform:uppercase}
 .enter{position:relative;overflow:hidden;font:inherit;font-size:13px;font-weight:700;
@@ -155,6 +156,7 @@ body.locked #login{visibility:hidden}
   color:var(--fg);overflow-wrap:anywhere;text-align:left}
 #log div{white-space:pre-wrap;overflow-wrap:anywhere}
 
+/* FIX: sin breathe, sin box-shadow, sin filter. El pulso va en ::after */
 #bootMark{
   position:absolute;
   top:50%;
@@ -167,15 +169,26 @@ body.locked #login{visibility:hidden}
   place-items:center;
   border:none;
   background:transparent;
-  box-shadow:none;
   pointer-events:none;
   opacity:.95;
-  animation:markIn .7s ease-out both,breathe 4.5s ease-in-out infinite;
-  /* FIX: filter fuera de la transición para no repintar el layer entero */
+  animation:markIn .7s ease-out both;
   transition:opacity .5s linear;
 }
 @keyframes markIn{from{opacity:0}}
+
+/* FIX: pulso desde el centro, muere antes del contorno. Sin inset, sin borde */
+#bootMark::after{
+  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.09),transparent 60%);
+  opacity:.55;
+  animation:glowPulse 4.5s ease-in-out infinite;
+}
+@keyframes glowPulse{50%{opacity:1}}
+
+/* FIX: solo grayscale, más optimize-contrast contra la sobreoscilación del escalado */
 #bootMarkLogo{
+  position:relative;
+  z-index:1;
   width:850px;
   height:850px;
   border:none;
@@ -187,6 +200,8 @@ body.locked #login{visibility:hidden}
   background-position:center;
   background-size:contain;
   opacity:.20;
+  filter:grayscale(1);
+  image-rendering:-webkit-optimize-contrast;
 }
 #boot.title-phase #bootMark{opacity:.5}
 
@@ -202,7 +217,7 @@ body.locked #login{visibility:hidden}
 #titlebox.visible #titletext{opacity:1}
 #titlebox.filled{background:var(--fg);color:#000;border-bottom-color:var(--fg)}
 #titlebox.bordered{border-color:var(--fg)}
-/* FIX: capa propia para los canales de glitch, evita costuras del blend */
+/* capa propia para los canales de glitch, evita costuras del blend */
 #gwrap{position:absolute;inset:0;display:none;transform:translateZ(0)}
 #titlebox.glitch #gwrap{display:block}
 #titlebox.glitch #titletext{opacity:0}
@@ -240,17 +255,14 @@ body.locked #login{visibility:hidden}
 #bootHud.done #bhTitle{color:#fff}
 #bootHud.done .bh-led{animation:none;background:#fff}
 
-/* el emblema se ve más durante la fase de título */
+/* FIX: en la fase de título sube la opacidad y nada más.
+   Sin drop-shadow, sin scale, sin contrast: cero foco de borde. */
 #boot.title-phase #bootMark{
   opacity:.95;
-  transform:translate(-50%,-50%) scale(1.06);
-  /* FIX: halo y realce de borde atenuados */
-  filter:drop-shadow(0 0 30px rgba(255,255,255,.16));
-  transition:opacity .9s ease-out,transform 1.2s ease-out
+  transition:opacity .9s ease-out;
 }
 #boot.title-phase #bootMarkLogo{
   opacity:.62;
-  filter:grayscale(1) contrast(1.08) brightness(1.06)
 }
 #boot.title-phase #title{
   background:rgba(0,0,0,.38);
@@ -281,7 +293,7 @@ body.locked #login{visibility:hidden}
 
 h1,h2,h3,h4{font-family:var(--saira);font-weight:600;text-transform:uppercase;line-height:1.06;color:#000}
 a{color:#000;text-decoration:none}
-/* FIX: reset de borde y línea base en media, sin tocar el resto */
+/* reset de borde y línea base en media */
 img{display:block;max-width:100%;border:0;vertical-align:middle}
 img.missing{opacity:0}
 svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;border:0;vertical-align:middle}
@@ -361,7 +373,7 @@ body.menu-open .mobile-utility__icon--close{display:block}
 
 /* ---------- slots de media: SIEMPRE a cuadro completo ---------- */
 .media-slot{position:relative;overflow:hidden;background:#e9e9e9}
-/* FIX: promoción a capa propia, evita aristas remuestreadas y costuras */
+/* promoción a capa propia: evita aristas remuestreadas y costuras */
 .media-slot img,.media-slot video{
   width:100%;height:100%;object-fit:cover;object-position:center;display:block;
   transform:translateZ(0);backface-visibility:hidden
@@ -427,7 +439,7 @@ body.menu-open .mobile-utility__icon--close{display:block}
 .product-listing-card-box__slider-container{overflow:hidden}
 .product-card-listing{list-style:none;display:flex;gap:18px;transition:transform .5s cubic-bezier(.3,0,.2,1)}
 .product-card-listing__item{flex:0 0 calc((100% - 54px)/4);min-width:0}
-/* FIX: fondo neutro en vez de #111, el negro se filtraba como contorno */
+/* fondo neutro en vez de #111: el negro se filtraba como contorno */
 .product-card__media-box{position:relative;aspect-ratio:500/560;background:#e9e9e9;overflow:hidden}
 .product-card__image{width:100%;height:100%;object-fit:cover;object-position:center;padding:0}
 .product-card__media-controls{position:absolute;left:50%;bottom:12px;transform:translateX(-50%) translateY(8px);
@@ -587,7 +599,7 @@ body.menu-open .mobile-utility__icon--close{display:block}
   aspect-ratio:auto;
   padding:0;
   background:none;
-  /* FIX: era un marco vacío con borde y escuadras encendidas */
+  /* era un marco vacío con borde y escuadras encendidas */
   border:0;
   animation:none;
   box-shadow:none;
@@ -718,7 +730,7 @@ body.menu-open .mobile-utility__icon--close{display:block}
   color:#f2ece0;
   text-shadow:0 0 26px rgba(255,190,80,.16);
   clip-path:inset(0 100% 0 0);
-  /* FIX: will-change acotado al clip que sí se anima */
+  /* will-change acotado al clip que sí se anima */
   will-change:clip-path;
   animation:wipe .85s cubic-bezier(.2,.85,.2,1) forwards;
   animation-delay:var(--ld);
@@ -796,7 +808,7 @@ body.menu-open .mobile-utility__icon--close{display:block}
    VARIANTE OPCIONAL · fondo desenfocado con foto entera
    Actívala descomentando y añadiendo en el HTML de cada producto:
    style="background-image:url('FOTO.jpg')" en el .media-slot
-   OJO: el ::before con inset:-12px es un halo literal de 12px.
+   OJO: el ::before con inset:-8px es un halo literal.
    ============================================================
 .product-card__media-box{
   position:relative;
